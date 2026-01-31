@@ -37,12 +37,12 @@ jobs:
         run: |
           REPO_NAME="${{ github.event.repository.name }}"
           npm run build -- --base-href "/${REPO_NAME}/"
-          cp dist/partyscore/index.html dist/partyscore/404.html
+          cp dist/partyscore/browser/index.html dist/partyscore/browser/404.html
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend/dist/partyscore
+          path: frontend/dist/partyscore/browser
 
   deploy:
     needs: build
