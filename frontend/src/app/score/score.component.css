@@ -1,0 +1,26 @@
+.confetti{ position: fixed; inset: 0; width: 100%; height: 100%; pointer-events:none; }
+.top{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding: 8px 0 14px; }
+.mini{ background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); color:#fff; padding: 8px 10px; border-radius: 12px; font-weight:800; }
+.mini.danger{ border-color: rgba(255,74,106,.25); background: rgba(255,74,106,.10); }
+.card{ padding: 16px; }
+.headline{ text-align:center; padding: 10px 0 10px; }
+.label{ font-size: 12px; letter-spacing:.18em; color: rgba(255,255,255,.75); font-weight:900; }
+.score{ font-size: 72px; line-height: 1; font-weight: 1000; margin-top: 6px; letter-spacing: -0.06em; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.pb{ margin-top: 10px; display:inline-block; padding: 8px 12px; border-radius: 999px; background: linear-gradient(90deg, rgba(68,255,176,.95), rgba(0,212,255,.9)); color: #071016; font-weight: 1000; letter-spacing: .08em; }
+.vs{ margin-top: 10px; color: rgba(255,255,255,.85); font-weight: 900; }
+.win{ color: var(--good); }
+.lose{ color: var(--warn); }
+
+.row{ margin-top: 14px; }
+.status{ margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: rgba(68,255,176,.10); border: 1px solid rgba(68,255,176,.22); text-align:center; font-weight:900; }
+
+.section{ margin-top: 18px; }
+.sectionTitle{ font-weight: 1000; margin-bottom: 10px; letter-spacing:-.02em; }
+.table{ display:flex; flex-direction:column; gap:10px; }
+.entry{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10); }
+.left{ display:flex; flex-direction:column; gap:4px; }
+.meta{ color: rgba(255,255,255,.7); font-size: 12px; }
+.empty{ color: rgba(255,255,255,.75); padding: 10px 0; }
+
+.shareHint{ margin-top: 16px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10); }
+.tiny{ font-size: 11px; word-break: break-all; color: rgba(255,255,255,.7); margin-top: 8px; }

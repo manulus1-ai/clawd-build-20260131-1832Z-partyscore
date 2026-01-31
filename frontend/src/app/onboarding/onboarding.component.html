@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="hero">
+    <div class="badge mono">PartyScore Karaoke</div>
+    <h1 class="h1">Prove you can sing.</h1>
+    <p class="p">Sing into your phone. Get an arcade score. Share a challenge link.</p>
+  </div>
+
+  <div class="panel card">
+    <div class="topline">
+      <div class="badge">🎵 {{ songLabel() }}</div>
+      <button class="mini" (click)="cycleSong()">Change</button>
+    </div>
+
+    @if (game.settings().challengeScoreToBeat != null) {
+      <div class="challenge">
+        <div class="badge">Challenge</div>
+        <div class="big">Beat <span class="mono">{{ game.settings().challengeScoreToBeat }}</span></div>
+      </div>
+    }
+
+    <div class="pickers">
+      <div class="picker">
+        <div class="label">Round length</div>
+        <div class="row">
+          <button class="chip" [class.on]="game.settings().roundSeconds===15" (click)="setRoundSeconds(15)">15s</button>
+          <button class="chip" [class.on]="game.settings().roundSeconds===30" (click)="setRoundSeconds(30)">30s</button>
+        </div>
+      </div>
+      <div class="picker">
+        <div class="label">Rounds</div>
+        <div class="row">
+          <button class="chip" [class.on]="game.settings().rounds===3" (click)="setRounds(3)">3</button>
+          <button class="chip" [class.on]="game.settings().rounds===5" (click)="setRounds(5)">5</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mic">
+      <div class="label">Mic onboarding</div>
+      <ul class="tips">
+        <li>Allow microphone access when asked.</li>
+        <li>Hold the phone ~20cm from your mouth.</li>
+        <li>Sing anything — steady + loud scores higher.</li>
+      </ul>
+    </div>
+
+    @if (err()) {
+      <div class="err">{{ err() }}</div>
+    }
+
+    <button class="btn" (click)="enableMicAndStart()" [disabled]="busy()">
+      {{ busy() ? 'Starting mic…' : 'ENABLE MIC & START' }}
+    </button>
+
+    <div class="fine">
+      <span class="badge">No account</span>
+      <span class="badge">Local leaderboard</span>
+      <span class="badge">Share link uses URL hash</span>
+    </div>
+  </div>
+</div>

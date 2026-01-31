@@ -1,0 +1,6 @@
+:host { display: block; }
+.app-shell{
+  min-height: 100dvh;
+  background: radial-gradient(1200px 600px at 50% 0%, #2a1f6b 0%, #0b0b10 60%, #07070a 100%);
+  color: #fff;
+}

@@ -1,0 +1,64 @@
+<canvas #confetti class="confetti"></canvas>
+
+<div class="container">
+  <div class="top">
+    <div class="badge mono">{{ game.settings().songId }}</div>
+    <button class="mini" (click)="home()">Home</button>
+  </div>
+
+  <div class="panel card">
+    <div class="headline">
+      <div class="label">YOUR SCORE</div>
+      <div class="score mono">{{ score() }}</div>
+
+      @if (isPB()) {
+        <div class="pb">PERSONAL BEST!</div>
+      } @else if (isSongPB()) {
+        <div class="pb">SONG PB!</div>
+      }
+
+      @if (game.settings().challengeScoreToBeat != null) {
+        <div class="vs">
+          Target: <span class="mono">{{ game.settings().challengeScoreToBeat }}</span>
+          —
+          @if (score() >= game.settings().challengeScoreToBeat!) { <span class="win">YOU WIN</span> }
+          @else { <span class="lose">TRY AGAIN</span> }
+        </div>
+      }
+    </div>
+
+    <div class="row">
+      <button class="btn" (click)="share()">SHARE CHALLENGE LINK</button>
+      <button class="btn secondary" (click)="playAgain()">PLAY AGAIN</button>
+    </div>
+
+    @if (shareStatus()) {
+      <div class="status">{{ shareStatus() }}</div>
+    }
+
+    <div class="section">
+      <div class="sectionTitle">Local leaderboard</div>
+      <div class="table">
+        @for (e of entries(); track e.id) {
+          <div class="entry">
+            <div class="left">
+              <div class="mono">{{ e.score }}</div>
+              <div class="meta">{{ e.songId }}</div>
+            </div>
+            <div class="meta mono">{{ e.at | date:'MMM d, HH:mm' }}</div>
+          </div>
+        }
+        @if (entries().length===0) {
+          <div class="empty">No scores yet. Go sing!</div>
+        }
+      </div>
+
+      <button class="mini danger" (click)="clearLeaderboard()">Clear</button>
+    </div>
+
+    <div class="shareHint">
+      <div class="badge">Share is encoded in URL hash</div>
+      <div class="mono tiny">{{ buildChallengeLink() }}</div>
+    </div>
+  </div>
+</div>

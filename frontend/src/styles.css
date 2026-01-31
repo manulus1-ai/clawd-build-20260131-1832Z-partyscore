@@ -1,0 +1,70 @@
+/* Mobile-first, arcade-ish */
+:root{
+  --bg:#0b0b10;
+  --panel: rgba(255,255,255,.08);
+  --panel2: rgba(255,255,255,.12);
+  --text:#ffffff;
+  --muted: rgba(255,255,255,.75);
+  --good:#44ffb0;
+  --warn:#ffd24a;
+  --bad:#ff4a6a;
+  --accent:#7c4dff;
+  --accent2:#00d4ff;
+  --shadow: 0 16px 60px rgba(0,0,0,.55);
+  --radius: 18px;
+  --radius2: 26px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+button{ font: inherit; }
+
+.h1{ font-size: 34px; line-height:1.05; letter-spacing: -0.02em; margin:0; }
+.h2{ font-size: 22px; line-height:1.15; margin:0; }
+.p{ color: var(--muted); margin:0; line-height:1.35; }
+
+.container{ max-width: 980px; margin: 0 auto; padding: 18px 16px 26px; }
+.panel{
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.btn{
+  width: 100%;
+  border: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #071016;
+  font-weight: 800;
+  letter-spacing: .02em;
+  box-shadow: 0 14px 40px rgba(0,0,0,.45);
+}
+.btn:active{ transform: translateY(1px); }
+.btn.secondary{
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.row{ display:flex; gap: 10px; }
+.row > * { flex:1; }
+
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.14);
+  font-size: 13px;
+  color: rgba(255,255,255,.9);
+}
+.mono{ font-family: var(--mono); }

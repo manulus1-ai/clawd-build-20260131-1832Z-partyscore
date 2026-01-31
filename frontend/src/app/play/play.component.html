@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="top">
+    <button class="back" (click)="back()">←</button>
+    <div class="badge mono">{{ game.settings().songId }}</div>
+    <div class="badge">{{ roundLabel() }}</div>
+  </div>
+
+  <div class="panel stage">
+    <div class="title">
+      <div class="h2">{{ phase()==='between' ? 'Round done!' : 'Sing!' }}</div>
+      <div class="sub">
+        @if (phase()==='countdown') { Starting in <span class="mono">{{ countdown() }}</span>… }
+        @else if (phase()==='singing') { Time left <span class="mono">{{ secondsLeft() }}</span>s }
+        @else if (phase()==='between') { Your round score: <span class="mono">{{ game.results().at(-1)?.score }}</span> }
+        @else { Tap start. Big voice + steady pitch = big points. }
+      </div>
+    </div>
+
+    <div class="meter">
+      <div class="bar" [style.width.%]="meterWidth()"></div>
+      <div class="label">LOUDNESS</div>
+    </div>
+
+    <div class="pitch">
+      <div class="label">PITCH</div>
+      <div class="value mono">
+        @if (livePitch() != null) { {{ livePitch()!.toFixed(0) }} Hz }
+        @else { — }
+      </div>
+    </div>
+
+    @if (game.settings().challengeScoreToBeat != null) {
+      <div class="challenge">
+        Beat <span class="mono">{{ game.settings().challengeScoreToBeat }}</span>
+      </div>
+    }
+
+    @if (err()) {
+      <div class="err">{{ err() }}</div>
+    }
+
+    <div class="actions">
+      @if (phase()==='ready') {
+        <button class="btn" (click)="startRound()">START ROUND</button>
+      }
+      @else if (phase()==='countdown') {
+        <button class="btn secondary" disabled>GET READY…</button>
+      }
+      @else if (phase()==='singing') {
+        <button class="btn secondary" disabled>SING NOW</button>
+      }
+      @else if (phase()==='between') {
+        <div class="row">
+          <button class="btn" (click)="next()">NEXT ROUND</button>
+          <button class="btn secondary" routerLink="/score">SCORE</button>
+        </div>
+      }
+    </div>
+
+    <div class="hint">
+      <span class="badge">Tip: try a long “aaaaah” for max steadiness</span>
+    </div>
+  </div>
+</div>
